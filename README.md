@@ -1,33 +1,40 @@
-Pulse – Module Extraction AI Agent
+📘 Pulse – Module Extraction AI Agent
 Overview
 
 The Pulse Module Extraction AI Agent is an intelligent system that automatically extracts product modules and submodules from documentation-based help websites.
 
-It converts unstructured help documentation into a structured, product-level view, enabling product teams to quickly understand feature breakdowns, workflows, and responsibilities.
+It converts unstructured help documentation into a structured, product-level representation, enabling product teams to quickly understand feature breakdowns, workflows, and responsibilities.
 
-This project is built as part of the Pulsegen.io assignment using an agentic AI approach.
+This project was developed as part of the Pulsegen.io assignment, following an agentic AI-based approach.
 
 Problem Statement
 
-Documentation websites are large, unstructured, and difficult to analyze at scale.
-Product managers need a way to automatically identify:
+Documentation websites are often:
+
+Large and unstructured
+
+Difficult to analyze at scale
+
+Time-consuming to interpret manually
+
+Product managers and technical teams need a way to automatically identify:
 
 Core product modules
 
 Submodules under each module
 
-Clear descriptions grounded in official documentation
+Clear, documentation-grounded descriptions
 
-Manual analysis is slow and error-prone.
+Manual analysis is slow, inconsistent, and error-prone.
 This project automates that process.
 
 Solution Approach
 
-The system uses a multi-stage AI pipeline:
+The system follows a multi-stage AI pipeline:
 
 Documentation URL
         ↓
-Recursive Crawler (domain-restricted)
+Recursive Crawler (Domain Restricted)
         ↓
 HTML Cleaning & Noise Removal
         ↓
@@ -44,21 +51,21 @@ Recursively crawls documentation pages
 
 Restricts traversal to the same domain
 
-Filters out non-documentation assets (PDFs, images, videos)
+Filters non-documentation assets (PDFs, images, videos)
 
 Prevents duplicate crawling using URL normalization
 
 2. HTML Cleaning
 
-Removes headers, footers, navigation bars, scripts
+Removes headers, footers, navigation bars, and scripts
 
-Extracts only meaningful documentation content
+Extracts meaningful documentation content only
 
 Preserves semantic structure (headings, paragraphs, lists)
 
 3. Content Extraction
 
-Groups text under headings (h1, h2, h3)
+Groups content under headings (h1, h2, h3)
 
 Maintains document hierarchy
 
@@ -76,15 +83,19 @@ Submodules under each module
 
 Generates accurate descriptions using only extracted content
 
-Enforces strict JSON output to avoid hallucinations
+Enforces strict JSON output to prevent hallucinations
+
+Includes a grounded fallback mechanism for sparse documentation
 
 5. Streamlit Interface
 
 Simple UI for entering documentation URLs
 
-Executes full pipeline end-to-end
+Executes the full pipeline end-to-end
 
-Displays extracted modules in real time
+Displays structured output in real time
+
+Saves results to a JSON file
 
 Folder Structure
 pulse-module-extractor/
@@ -123,13 +134,15 @@ Example Usage
 
 Launch the Streamlit application
 
-Enter a documentation URL (e.g. https://help.instagram.com)
+Enter a documentation URL
+
+Example: https://www.chargebee.com/docs/2.0/subscriptions.html
 
 Set the maximum number of pages to crawl
 
 Click Extract Modules
 
-View structured module & submodule output in JSON format
+View structured module and submodule output in JSON format
 
 Sample Output
 [
@@ -143,47 +156,52 @@ Sample Output
   }
 ]
 
+
+The output is also saved to:
+
+output/sample_output.json
+
 Assumptions
 
-Documentation websites use heading-based structure
+Documentation websites follow a heading-based structure
 
 Only publicly accessible documentation pages are crawled
 
-AI agent relies strictly on extracted documentation content
+The AI agent relies strictly on extracted documentation content
 
 Limitations
 
 Deeply nested or poorly structured documentation may reduce accuracy
 
-Currently supports HTML documentation only
+Client-side rendered (JS-heavy) documentation may limit crawling
 
-LLM output quality depends on prompt adherence
+LLM output quality depends on documentation clarity
 
 Future Improvements
 
-Add confidence scores for each module
+Add confidence scores for extracted modules
 
 Support multiple documentation URLs in a single run
 
 Introduce caching for previously processed URLs
 
-Add API endpoints for integration
+Expose REST APIs for integration
 
-Dockerize the application
+Dockerize the application for deployment
 
 Key Design Decisions
 
-Separation of concerns across crawler, parser, and agent layers
+Clear separation of concerns across crawler, parser, and agent layers
 
 Agentic AI approach instead of rule-based extraction
 
-Strict schema enforcement to prevent hallucinations
+Strict schema enforcement to prevent hallucination
 
 Provider-agnostic LLM design for future scalability
 
 Testing
 
-The system was tested on multiple documentation sources, including:
+The system was tested on multiple B2B documentation sources:
 
 WordPress Documentation
 
@@ -192,6 +210,22 @@ Chargebee Documentation
 Zluri Help Center
 
 Neo.space Support Portal
+
+Sample test cases and observations are documented separately.
+
+Visual Demonstration
+
+A short demo video (≤ 5 minutes) demonstrating:
+
+Input URL usage
+
+End-to-end processing
+
+Structured JSON output
+
+Saved output file
+
+(Video link to be added)
 
 Author
 
