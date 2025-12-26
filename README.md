@@ -146,13 +146,10 @@ View structured module and submodule output in JSON format
 
 Sample Output
 [
-  {
-    "module": "Account Settings",
-    "Description": "Features related to managing account preferences and security.",
-    "Submodules": {
-      "Change Password": "Allows users to securely update their account password.",
-      "Deactivate Account": "Explains how users can temporarily disable their account."
-    }
+   {
+    "module": "Creating a Subscription",
+    "Description": "Derived directly from documentation section title.",
+    "Submodules": {}
   }
 ]
 
